@@ -1,4 +1,4 @@
-# Judeaty
+# Judaity
 
 A static, installable Enochian calendar PWA with Western Christian and Jewish
 observances, CSV/ICS/PDF export, configurable year anchors, and offline use.
