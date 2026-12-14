@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3efe5">
+    <title>Judeaty — Enochian Calendar</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">J</span>
+        <div>
+          <strong>JUDEATY</strong>
+          <span>Enochian Calendar</span>
+        </div>
+      </div>
+      <nav class="top-actions" aria-label="Calendar actions">
+        <button id="prev-year" class="icon-button" type="button" aria-label="Previous year">←</button>
+        <button id="next-year" class="icon-button" type="button" aria-label="Next year">→</button>
+        <button id="settings-button" type="button">Settings</button>
+        <button id="menu-button" class="icon-button menu-button" type="button" aria-label="Open settings">•••</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">THE 364-DAY YEAR</p>
+          <h1 id="year-label">2034</h1>
+          <p id="year-span" class="year-span"></p>
+        </div>
+        <div class="today-card">
+          <p>Today</p>
+          <strong id="today-label">—</strong>
+          <span id="today-gregorian"></span>
+          <button id="today-button" type="button">Jump to date</button>
+        </div>
+      </section>
+
+      <nav id="month-nav" class="month-nav" aria-label="Months"></nav>
+
+      <section id="months" class="months" aria-live="polite"></section>
+    </main>
+
+    <aside id="install-banner" class="install-banner" hidden>
+      <div>
+        <strong>Add Judeaty to your device</strong>
+        <span>Keep the calendar close at hand.</span>
+      </div>
+      <button id="banner-install" type="button">Install</button>
+    </aside>
+
+    <footer class="footer">
+      <div>
+        <button id="ics-button" type="button">Export .ics</button>
+        <button id="csv-button" type="button">Export .csv</button>
+        <button id="pdf-button" type="button">Print / PDF</button>
+        <button id="about-button" type="button">About</button>
+      </div>
+      <div class="sync">
+        <span id="sync-state">Loading Jewish dates…</span>
+        <button id="install-button" type="button" hidden>Install app</button>
+      </div>
+    </footer>
+
+    <dialog id="settings-dialog">
+      <form method="dialog">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">CALENDAR SETTINGS</p>
+            <h2>Anchor the year</h2>
+          </div>
+          <button class="close-button" value="cancel" aria-label="Close">×</button>
+        </div>
+        <label>
+          Anchor year
+          <input id="anchor-year-input" type="number" min="1" step="1">
+        </label>
+        <label>
+          Gregorian date for day 1
+          <input id="anchor-date-input" type="date">
+        </label>
+        <p class="dialog-note">The selected year always contains 364 days: twelve 30–31 day months plus 52 weeks.</p>
+        <div class="dialog-actions">
+          <button value="cancel">Cancel</button>
+          <button id="save-settings" type="button">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="about-dialog">
+      <form method="dialog">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">ABOUT</p>
+            <h2>The 364-day calendar</h2>
+          </div>
+          <button class="close-button" value="cancel" aria-label="Close">×</button>
+        </div>
+        <p>This view follows a 364-day cycle of twelve months: eleven months of 30 or 31 days and a 31-day final month. Observance data combines fixed Western Christian dates, calculated Easter dates, and Jewish holiday data from Hebcal.</p>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
