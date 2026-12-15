@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#f5f1e8"/>
-  <circle cx="256" cy="256" r="180" fill="none" stroke="#20251f" stroke-width="18"/>
-  <text x="256" y="340" text-anchor="middle" font-family="Georgia,serif" font-size="230" fill="#20251f">J</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#164c3d"/><path d="m256 76 46 132 134 48-134 48-46 132-46-132-134-48 134-48z" fill="#f3d58e"/><circle cx="256" cy="256" r="40" fill="#e98267"/></svg>

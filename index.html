@@ -1,111 +1,44 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f3efe5">
-    <title>Judaity — Enochian Calendar</title>
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" href="./icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css">
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark">J</span>
-        <div>
-          <strong>JUDAITY</strong>
-          <span>Enochian Calendar</span>
-        </div>
-      </div>
-      <nav class="top-actions" aria-label="Calendar actions">
-        <button id="prev-year" class="icon-button" type="button" aria-label="Previous year">←</button>
-        <button id="next-year" class="icon-button" type="button" aria-label="Next year">→</button>
-        <button id="settings-button" type="button">Settings</button>
-        <button id="menu-button" class="icon-button menu-button" type="button" aria-label="Open settings">•••</button>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div>
-          <p class="eyebrow">THE 364-DAY YEAR</p>
-          <h1 id="year-label">2034</h1>
-          <p id="year-span" class="year-span"></p>
-        </div>
-        <div class="today-card">
-          <p>Today</p>
-          <strong id="today-label">—</strong>
-          <span id="today-gregorian"></span>
-          <button id="today-button" type="button">Jump to date</button>
-        </div>
-      </section>
-
-      <nav id="month-nav" class="month-nav" aria-label="Months"></nav>
-
-      <section id="months" class="months" aria-live="polite"></section>
-    </main>
-
-    <aside id="install-banner" class="install-banner" hidden>
-      <div>
-        <strong>Add Judaity to your device</strong>
-        <span>Keep the calendar close at hand.</span>
-      </div>
-      <button id="banner-install" type="button">Install</button>
-    </aside>
-
-    <footer class="footer">
-      <div>
-        <button id="ics-button" type="button">Export .ics</button>
-        <button id="csv-button" type="button">Export .csv</button>
-        <button id="pdf-button" type="button">Print / PDF</button>
-        <button id="about-button" type="button">About</button>
-      </div>
-      <div class="sync">
-        <span id="sync-state">Loading Jewish dates…</span>
-        <button id="install-button" type="button" hidden>Install app</button>
-      </div>
-    </footer>
-
-    <dialog id="settings-dialog">
-      <form method="dialog">
-        <div class="dialog-head">
-          <div>
-            <p class="eyebrow">CALENDAR SETTINGS</p>
-            <h2>Anchor the year</h2>
-          </div>
-          <button class="close-button" value="cancel" aria-label="Close">×</button>
-        </div>
-        <label>
-          Anchor year
-          <input id="anchor-year-input" type="number" min="1" step="1">
-        </label>
-        <label>
-          Gregorian date for day 1
-          <input id="anchor-date-input" type="date">
-        </label>
-        <p class="dialog-note">The selected year always contains 364 days: twelve 30–31 day months plus 52 weeks.</p>
-        <div class="dialog-actions">
-          <button value="cancel">Cancel</button>
-          <button id="save-settings" type="button">Save</button>
-        </div>
-      </form>
-    </dialog>
-
-    <dialog id="about-dialog">
-      <form method="dialog">
-        <div class="dialog-head">
-          <div>
-            <p class="eyebrow">ABOUT</p>
-            <h2>The 364-day calendar</h2>
-          </div>
-          <button class="close-button" value="cancel" aria-label="Close">×</button>
-        </div>
-        <p>This view follows a 364-day cycle of twelve months: eleven months of 30 or 31 days and a 31-day final month. Observance data combines fixed Western Christian dates, calculated Easter dates, and Jewish holiday data from Hebcal.</p>
-      </form>
-    </dialog>
-
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="./app.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#164c3d">
+  <meta name="description" content="A 364-day Enochian calendar with Jewish and Christian observances, Gregorian dates, and downloadable calendars.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Enochian Calendar</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Enochian Calendar home"><span class="brand-mark">✦</span><span>ENOCHIAN<br>CALENDAR</span></a>
+    <div class="top-actions"><span id="sync-state" class="sync-state">Calendar ready</span><button class="button button-light" id="install-button" hidden>Install app</button><button class="icon-button" id="menu-button" aria-label="Open settings">⚙</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">A 364-DAY CALENDAR</p><h1>Time, arranged anew.</h1><p class="hero-copy">Twelve named months. A fixed rhythm. Jewish and Christian observances mapped to their Gregorian dates.</p></div>
+      <div class="year-control"><button id="prev-year" class="round-button" aria-label="Previous year">‹</button><div><span class="year-caption">ENOCH YEAR</span><strong id="year-label">2034</strong></div><button id="next-year" class="round-button" aria-label="Next year">›</button></div>
+    </section>
+    <section class="toolbar" aria-label="Calendar actions">
+      <div class="span-display"><span class="status-dot"></span><span>GREGORIAN SPAN</span><strong id="year-span">—</strong></div>
+      <div class="download-actions"><button class="button button-quiet" id="ics-button">↓ Calendar file</button><button class="button button-quiet" id="csv-button">↓ Spreadsheet</button><button class="button button-primary" id="pdf-button">↓ Download / Print PDF</button></div>
+    </section>
+    <nav class="month-nav" id="month-nav" aria-label="Jump to month"></nav>
+    <section class="calendar-layout"><div id="months" class="months"></div>
+      <aside class="side-panel">
+        <div class="panel-card today-card"><p class="eyebrow">TODAY IN THIS CALENDAR</p><h2 id="today-label">—</h2><p id="today-gregorian" class="muted">—</p><button id="today-button" class="text-button">Go to today ↗</button></div>
+        <div class="panel-card"><p class="eyebrow">OBSERVANCE KEY</p><ul class="legend"><li><i class="swatch jewish"></i>Jewish observances</li><li><i class="swatch christian"></i>Western Christian</li><li><i class="swatch shabbat"></i>Shabbat · Saturday</li></ul></div>
+        <div class="panel-card"><p class="eyebrow">CALENDAR SETTINGS</p><p class="small-copy">Year 2034 begins January 31, 2026. Each year has 364 days, with month lengths repeating 30, 30, 31.</p><button id="settings-button" class="text-button">Change calendar anchor ↗</button></div>
+        <p class="source-note">Jewish holiday dates are loaded from <a href="https://www.hebcal.com/api-docs/" target="_blank" rel="noreferrer">Hebcal</a> (CC BY 4.0) for the Gregorian span. Christian dates use Western Gregorian observance rules. Local transfers and Orthodox calendars may differ.</p>
+      </aside>
+    </section>
+    <section class="install-banner" id="install-banner"><div><p class="eyebrow">TAKE IT WITH YOU</p><h2>Use it on your phone or computer.</h2><p>Install this calendar for a quick, app-like experience. Your selected year and downloaded calendars stay yours.</p></div><button class="button button-primary" id="banner-install">Install the app</button></section>
+    <footer><span>ENOCHIAN CALENDAR · 364 DAYS</span><span><button id="about-button" class="text-button">About this calendar</button><a class="footer-link" href="./privacy.html">Privacy</a></span></footer>
+  </main>
+  <dialog id="settings-dialog"><form method="dialog" class="dialog-inner"><div class="dialog-heading"><div><p class="eyebrow">CALENDAR FOUNDATION</p><h2>Settings</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><label>Enoch year number for the anchor date<input id="anchor-year-input" type="number" min="1" max="9999" value="2034"></label><label>Gregorian date for day 1<input id="anchor-date-input" type="date" value="2026-01-31"></label><p class="small-copy">Every year is calculated as 364 days from this anchor. Changing it shifts every displayed Gregorian date.</p><div class="dialog-actions"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" id="save-settings" value="default">Save settings</button></div></form></dialog>
+  <dialog id="about-dialog"><form method="dialog" class="dialog-inner"><div class="dialog-heading"><div><p class="eyebrow">ABOUT</p><h2>Calendar method</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><p>The calendar uses a repeating 30, 30, 31-day month pattern, totaling 364 days. Gregorian spans are calculated by adding 364 days for each Enoch year from the selected anchor.</p><p class="small-copy">This is a custom calendar model for this project. Month names are familiar labels; it is not the civil Gregorian calendar or the lunisolar Hebrew calendar.</p><div class="dialog-actions"><button class="button button-primary" value="ok">Done</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
 </html>

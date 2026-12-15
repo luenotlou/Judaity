@@ -1,17 +1,1 @@
-{
-  "name": "Judaity Enochian Calendar",
-  "short_name": "Judaity",
-  "description": "A 364-day calendar with Christian and Jewish observances",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f5f1e8",
-  "theme_color": "#f3efe5",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"Enochian Calendar","short_name":"Enoch Calendar","description":"A 364-day calendar with Jewish and Christian observances.","start_url":"./","scope":"./","display":"standalone","background_color":"#fbf7f0","theme_color":"#164c3d","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
