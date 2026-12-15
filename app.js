@@ -101,5 +101,5 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.insta
 window.addEventListener('appinstalled',()=>{state.installPrompt=null;$('#install-button').hidden=true;showToast('Calendar installed')});
 async function install(){if(state.installPrompt){state.installPrompt.prompt();await state.installPrompt.userChoice;state.installPrompt=null}else showToast('On iPhone: use Share → Add to Home Screen. On desktop: use Install in your browser menu.')}
 $('#install-button').onclick=install;$('#banner-install').onclick=install;
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register(new URL('./sw.js',document.baseURI)).catch(()=>{}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register(new URL('./sw.js',document.baseURI),{updateViaCache:'none'}).catch(()=>{}));
 render();jewishEvents(state.year).then(()=>render());
